@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09041f">
+  <title>Classic Arcade ג€“ ׳¢׳•׳׳ ׳”׳׳©׳—׳§׳™׳ ׳”׳§׳׳׳¡׳™׳™׳</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" aria-label="׳׳©׳—׳§ Classic Arcade"></canvas>
+
+    <section id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-card">
+        <span>׳©׳׳‘</span><strong id="levelLabel">1 / 20</strong>
+      </div>
+      <div class="hud-card">
+        <span>׳ ׳™׳§׳•׳“</span><strong id="scoreLabel">0</strong>
+      </div>
+      <div class="hud-card">
+        <span>׳©׳™׳</span><strong id="bestLabel">0</strong>
+      </div>
+      <div class="hud-card">
+        <span>׳ ׳™׳¡׳™׳•׳ ׳•׳×</span><strong id="livesLabel">ג™¥ג™¥ג™¥</strong>
+      </div>
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="׳”׳©׳”׳”">ג…¡</button>
+    </section>
+
+    <section id="mission" class="mission hidden">
+      <span id="missionText">׳׳¡׳•׳£ ׳׳× ׳›׳ ׳”׳׳˜׳‘׳¢׳•׳× ׳•׳’׳© ׳׳™׳¦׳™׳׳”</span>
+      <div class="progress"><i id="progressBar"></i></div>
+    </section>
+
+    <section id="startScreen" class="screen active">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="logo">
+        <span class="eyebrow">CLASSIC ARCADE</span>
+        <h1>׳¢׳•׳׳ ׳”׳׳©׳—׳§׳™׳<br><em>׳”׳§׳׳׳¡׳™׳™׳</em></h1>
+        <p>20 ׳©׳׳‘׳™׳ ג€¢ ׳‘׳•׳ ׳•׳¡׳™׳ ג€¢ ׳׳•׳™׳‘׳™׳ ג€¢ ׳¨׳˜׳¨׳• ׳׳׳™׳×׳™</p>
+      </div>
+      <div class="menu-actions">
+        <button id="startBtn" class="primary" type="button">׳”׳×׳—׳ ׳׳©׳—׳§</button>
+        <button id="continueBtn" class="secondary hidden" type="button">׳”׳׳©׳ ׳׳©׳—׳§</button>
+        <button id="soundBtn" class="secondary" type="button">׳¦׳׳™׳: ׳₪׳•׳¢׳</button>
+      </div>
+      <div class="controls-tip">׳—׳¦׳™׳ / WASD ג€¢ ׳‘׳׳¡׳ ׳׳’׳¢ ׳”׳©׳×׳׳© ׳‘׳›׳₪׳×׳•׳¨׳™׳</div>
+    </section>
+
+    <section id="pauseScreen" class="screen modal hidden">
+      <div class="panel">
+        <h2>׳”׳׳©׳—׳§ ׳”׳•׳©׳”׳”</h2>
+        <button id="resumeBtn" class="primary" type="button">׳”׳׳©׳</button>
+        <button id="restartPauseBtn" class="secondary" type="button">׳”׳×׳—׳ ׳©׳׳‘ ׳׳—׳“׳©</button>
+        <button id="menuBtn" class="secondary" type="button">׳×׳₪׳¨׳™׳˜ ׳¨׳׳©׳™</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen modal hidden">
+      <div class="panel">
+        <span id="resultEyebrow" class="eyebrow">׳©׳׳‘ ׳”׳•׳©׳׳</span>
+        <h2 id="resultTitle">׳׳¢׳•׳׳”!</h2>
+        <p id="resultText"></p>
+        <div id="resultStats" class="result-stats"></div>
+        <button id="nextBtn" class="primary" type="button">׳©׳׳‘ ׳”׳‘׳</button>
+        <button id="retryBtn" class="secondary" type="button">׳ ׳¡׳” ׳©׳•׳‘</button>
+        <button id="resultMenuBtn" class="secondary" type="button">׳×׳₪׳¨׳™׳˜ ׳¨׳׳©׳™</button>
+      </div>
+    </section>
+
+    <section id="touchControls" class="touch-controls hidden" aria-label="׳‘׳§׳¨׳™ ׳׳’׳¢">
+      <div class="dpad">
+        <button data-key="ArrowUp" aria-label="׳׳׳¢׳׳”">ג–²</button>
+        <button data-key="ArrowLeft" aria-label="׳©׳׳׳׳”">ג—€</button>
+        <button data-key="ArrowDown" aria-label="׳׳׳˜׳”">ג–¼</button>
+        <button data-key="ArrowRight" aria-label="׳™׳׳™׳ ׳”">ג–¶</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
