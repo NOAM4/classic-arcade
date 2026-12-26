@@ -4,31 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#09041f">
-  <title>Classic Arcade ג€“ ׳¢׳•׳׳ ׳”׳׳©׳—׳§׳™׳ ׳”׳§׳׳׳¡׳™׳™׳</title>
+  <title>Classic Arcade – עולם המשחקים הקלאסיים</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main id="app">
-    <canvas id="game" aria-label="׳׳©׳—׳§ Classic Arcade"></canvas>
+    <canvas id="game" aria-label="משחק Classic Arcade"></canvas>
 
     <section id="hud" class="hud hidden" aria-live="polite">
       <div class="hud-card">
-        <span>׳©׳׳‘</span><strong id="levelLabel">1 / 20</strong>
+        <span>שלב</span><strong id="levelLabel">1 / 20</strong>
       </div>
       <div class="hud-card">
-        <span>׳ ׳™׳§׳•׳“</span><strong id="scoreLabel">0</strong>
+        <span>ניקוד</span><strong id="scoreLabel">0</strong>
       </div>
       <div class="hud-card">
-        <span>׳©׳™׳</span><strong id="bestLabel">0</strong>
+        <span>שיא</span><strong id="bestLabel">0</strong>
       </div>
       <div class="hud-card">
-        <span>׳ ׳™׳¡׳™׳•׳ ׳•׳×</span><strong id="livesLabel">ג™¥ג™¥ג™¥</strong>
+        <span>ניסיונות</span><strong id="livesLabel">♥♥♥</strong>
       </div>
-      <button id="pauseBtn" class="icon-btn" type="button" aria-label="׳”׳©׳”׳”">ג…¡</button>
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="השהה">Ⅱ</button>
     </section>
 
     <section id="mission" class="mission hidden">
-      <span id="missionText">׳׳¡׳•׳£ ׳׳× ׳›׳ ׳”׳׳˜׳‘׳¢׳•׳× ׳•׳’׳© ׳׳™׳¦׳™׳׳”</span>
+      <span id="missionText">אסוף את כל המטבעות וגש ליציאה</span>
       <div class="progress"><i id="progressBar"></i></div>
     </section>
 
@@ -36,44 +36,44 @@
       <div class="stars" aria-hidden="true"></div>
       <div class="logo">
         <span class="eyebrow">CLASSIC ARCADE</span>
-        <h1>׳¢׳•׳׳ ׳”׳׳©׳—׳§׳™׳<br><em>׳”׳§׳׳׳¡׳™׳™׳</em></h1>
-        <p>20 ׳©׳׳‘׳™׳ ג€¢ ׳‘׳•׳ ׳•׳¡׳™׳ ג€¢ ׳׳•׳™׳‘׳™׳ ג€¢ ׳¨׳˜׳¨׳• ׳׳׳™׳×׳™</p>
+        <h1>עולם המשחקים<br><em>הקלאסיים</em></h1>
+        <p>20 שלבים • בונוסים • אויבים • רטרו אמיתי</p>
       </div>
       <div class="menu-actions">
-        <button id="startBtn" class="primary" type="button">׳”׳×׳—׳ ׳׳©׳—׳§</button>
-        <button id="continueBtn" class="secondary hidden" type="button">׳”׳׳©׳ ׳׳©׳—׳§</button>
-        <button id="soundBtn" class="secondary" type="button">׳¦׳׳™׳: ׳₪׳•׳¢׳</button>
+        <button id="startBtn" class="primary" type="button">התחל משחק</button>
+        <button id="continueBtn" class="secondary hidden" type="button">המשך משחק</button>
+        <button id="soundBtn" class="secondary" type="button">צליל: פועל</button>
       </div>
-      <div class="controls-tip">׳—׳¦׳™׳ / WASD ג€¢ ׳‘׳׳¡׳ ׳׳’׳¢ ׳”׳©׳×׳׳© ׳‘׳›׳₪׳×׳•׳¨׳™׳</div>
+      <div class="controls-tip">חצים / WASD • במסך מגע השתמש בכפתורים</div>
     </section>
 
     <section id="pauseScreen" class="screen modal hidden">
       <div class="panel">
-        <h2>׳”׳׳©׳—׳§ ׳”׳•׳©׳”׳”</h2>
-        <button id="resumeBtn" class="primary" type="button">׳”׳׳©׳</button>
-        <button id="restartPauseBtn" class="secondary" type="button">׳”׳×׳—׳ ׳©׳׳‘ ׳׳—׳“׳©</button>
-        <button id="menuBtn" class="secondary" type="button">׳×׳₪׳¨׳™׳˜ ׳¨׳׳©׳™</button>
+        <h2>המשחק הושהה</h2>
+        <button id="resumeBtn" class="primary" type="button">המשך</button>
+        <button id="restartPauseBtn" class="secondary" type="button">התחל שלב מחדש</button>
+        <button id="menuBtn" class="secondary" type="button">תפריט ראשי</button>
       </div>
     </section>
 
     <section id="resultScreen" class="screen modal hidden">
       <div class="panel">
-        <span id="resultEyebrow" class="eyebrow">׳©׳׳‘ ׳”׳•׳©׳׳</span>
-        <h2 id="resultTitle">׳׳¢׳•׳׳”!</h2>
+        <span id="resultEyebrow" class="eyebrow">שלב הושלם</span>
+        <h2 id="resultTitle">מעולה!</h2>
         <p id="resultText"></p>
         <div id="resultStats" class="result-stats"></div>
-        <button id="nextBtn" class="primary" type="button">׳©׳׳‘ ׳”׳‘׳</button>
-        <button id="retryBtn" class="secondary" type="button">׳ ׳¡׳” ׳©׳•׳‘</button>
-        <button id="resultMenuBtn" class="secondary" type="button">׳×׳₪׳¨׳™׳˜ ׳¨׳׳©׳™</button>
+        <button id="nextBtn" class="primary" type="button">שלב הבא</button>
+        <button id="retryBtn" class="secondary" type="button">נסה שוב</button>
+        <button id="resultMenuBtn" class="secondary" type="button">תפריט ראשי</button>
       </div>
     </section>
 
-    <section id="touchControls" class="touch-controls hidden" aria-label="׳‘׳§׳¨׳™ ׳׳’׳¢">
+    <section id="touchControls" class="touch-controls hidden" aria-label="בקרי מגע">
       <div class="dpad">
-        <button data-key="ArrowUp" aria-label="׳׳׳¢׳׳”">ג–²</button>
-        <button data-key="ArrowLeft" aria-label="׳©׳׳׳׳”">ג—€</button>
-        <button data-key="ArrowDown" aria-label="׳׳׳˜׳”">ג–¼</button>
-        <button data-key="ArrowRight" aria-label="׳™׳׳™׳ ׳”">ג–¶</button>
+        <button data-key="ArrowUp" aria-label="למעלה">▲</button>
+        <button data-key="ArrowLeft" aria-label="שמאלה">◀</button>
+        <button data-key="ArrowDown" aria-label="למטה">▼</button>
+        <button data-key="ArrowRight" aria-label="ימינה">▶</button>
       </div>
     </section>
   </main>
