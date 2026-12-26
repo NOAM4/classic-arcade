@@ -163,7 +163,7 @@ function startLevel(index) {
   floaters = [];
   game = createLevel(index);
   updateHud();
-  ui.missionText.textContent = '׳׳¡׳•׳£ ׳׳× ׳›׳ ׳”׳׳˜׳‘׳¢׳•׳× ׳•׳’׳© ׳׳™׳¦׳™׳׳”';
+  ui.missionText.textContent = 'אסוף את כל המטבעות וגש ליציאה';
   ui.progress.style.width = '0%';
   state = 'playing';
   ui.pause.classList.add('hidden');
@@ -174,7 +174,7 @@ function updateHud() {
   ui.level.textContent = `${levelIndex + 1} / 20`;
   ui.score.textContent = score.toLocaleString('he-IL');
   ui.best.textContent = save.best.toLocaleString('he-IL');
-  ui.lives.textContent = 'ג™¥'.repeat(lives) + 'ג™¡'.repeat(3 - lives);
+  ui.lives.textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
 }
 
 function update(dt) {
@@ -255,7 +255,7 @@ function collectStar(star) {
   star.collected = true;
   score += 500;
   burst(star.x, star.y, '#ff2e88', 18);
-  floater(star.x, star.y, 'ג˜… +500');
+  floater(star.x, star.y, '★ +500');
   beep(880, .12, 'triangle', .055);
   updateHud();
 }
@@ -268,7 +268,7 @@ function collectPower(power) {
   if (power.type === 'magnet') p.magnet = 8;
   score += 250;
   burst(power.x, power.y, '#2de2e6', 20);
-  floater(power.x, power.y, power.type === 'shield' ? '׳׳’׳!' : power.type === 'speed' ? '׳׳”׳™׳¨׳•׳×!' : '׳׳’׳ ׳˜!');
+  floater(power.x, power.y, power.type === 'shield' ? 'מגן!' : power.type === 'speed' ? 'מהירות!' : 'מגנט!');
   beep(440, .18, 'square', .04);
   updateHud();
 }
@@ -279,7 +279,7 @@ function hitPlayer() {
     p.shield = 0;
     p.invincible = 1;
     burst(p.x, p.y, '#2de2e6', 24);
-    floater(p.x, p.y, '׳׳’׳ ׳ ׳©׳‘׳¨!');
+    floater(p.x, p.y, 'מגן נשבר!');
     beep(180, .15, 'sawtooth', .05);
     return;
   }
@@ -318,15 +318,15 @@ function showResult(won, bonus) {
   state = won ? 'levelComplete' : 'gameover';
   ui.result.classList.remove('hidden');
   ui.touch.classList.add('hidden');
-  ui.resultEyebrow.textContent = won ? `׳©׳׳‘ ${levelIndex + 1} ׳”׳•׳©׳׳` : '׳”׳׳©׳—׳§ ׳ ׳’׳׳¨';
-  ui.resultTitle.textContent = won ? (levelIndex === 19 ? '׳׳׳•׳£ ׳”׳׳¨׳§׳™׳™׳“!' : '׳׳¢׳•׳׳”!') : '׳ ׳¡׳• ׳©׳•׳‘!';
+  ui.resultEyebrow.textContent = won ? `שלב ${levelIndex + 1} הושלם` : 'המשחק נגמר';
+  ui.resultTitle.textContent = won ? (levelIndex === 19 ? 'אלוף הארקייד!' : 'מעולה!') : 'נסו שוב!';
   ui.resultText.textContent = won
-    ? (levelIndex === 19 ? '׳¡׳™׳™׳׳×׳ ׳׳× ׳›׳ 20 ׳”׳©׳׳‘׳™׳!' : '׳”׳™׳¦׳™׳׳” ׳ ׳₪׳×׳—׳” ג€” ׳§׳“׳™׳׳” ׳׳©׳׳‘ ׳”׳‘׳.')
-    : '׳”׳ ׳™׳¡׳™׳•׳ ׳•׳× ׳ ׳’׳׳¨׳•, ׳׳‘׳ ׳”׳©׳™׳ ׳ ׳©׳׳¨.';
-  ui.resultStats.innerHTML = `<span>׳ ׳™׳§׳•׳“ ${score.toLocaleString('he-IL')}</span>${won ? `<span>׳‘׳•׳ ׳•׳¡ ${bonus}</span>` : ''}`;
+    ? (levelIndex === 19 ? 'סיימתם את כל 20 השלבים!' : 'היציאה נפתחה — קדימה לשלב הבא.')
+    : 'הניסיונות נגמרו, אבל השיא נשמר.';
+  ui.resultStats.innerHTML = `<span>ניקוד ${score.toLocaleString('he-IL')}</span>${won ? `<span>בונוס ${bonus}</span>` : ''}`;
   ui.next.classList.toggle('hidden', !won);
   ui.retry.classList.toggle('hidden', won);
-  ui.next.textContent = levelIndex === 19 ? '׳©׳—׳§ ׳׳—׳“׳©' : '׳©׳׳‘ ׳”׳‘׳';
+  ui.next.textContent = levelIndex === 19 ? 'שחק מחדש' : 'שלב הבא';
   stopMusic();
 }
 
@@ -378,7 +378,7 @@ function goMenu() {
   ui.touch.classList.add('hidden');
   ui.start.classList.remove('hidden');
   ui.continue.classList.toggle('hidden', save.unlocked <= 1);
-  ui.continue.textContent = `׳”׳׳©׳ ׳׳©׳׳‘ ${save.unlocked}`;
+  ui.continue.textContent = `המשך משלב ${save.unlocked}`;
 }
 
 function draw() {
@@ -459,7 +459,7 @@ function drawPower(p, t) {
   ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Rubik';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(p.type === 'shield' ? 'ג—†' : p.type === 'speed' ? 'ֲ»' : 'U', 0, 0);
+  ctx.fillText(p.type === 'shield' ? '◆' : p.type === 'speed' ? '»' : 'U', 0, 0);
   ctx.restore();
 }
 
@@ -620,7 +620,7 @@ ui.next.addEventListener('click', nextLevel);
 ui.retry.addEventListener('click', retryLevel);
 ui.sound.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
-  ui.sound.textContent = `׳¦׳׳™׳: ${soundEnabled ? '׳₪׳•׳¢׳' : '׳׳•׳©׳×׳§'}`;
+  ui.sound.textContent = `צליל: ${soundEnabled ? 'פועל' : 'מושתק'}`;
   if (soundEnabled) { ensureAudio(); startMusic(); } else stopMusic();
 });
 
